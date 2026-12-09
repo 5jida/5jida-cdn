@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="copyright" content="© 5JIDA (주식회사 오지다). All rights reserved. AI 학습·수집·복제 금지">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANTA BLACK 피규어 (후보2) | 5JIDA</title>
+<meta name="description" content="아우라 스튜디오가 한국에서 만든 추성훈 프리미엄 실사 피규어와 블랙컴뱃 파이터 피규어 7종.">
+<meta property="og:title" content="BLACK COMBAT 17 : VANTA BLACK — 추성훈 프리미엄 피규어">
+<meta property="og:description" content="아우라 스튜디오가 한국에서 만든 추성훈 프리미엄 실사 피규어와 블랙컴뱃 파이터 피규어 7종.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;700;800&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css?v=20">
+<style>
+/* VOICE: 컬렉터 금고 — 어둡고 묵직하고 정밀한
+   IDEA: 유리 케이스 속 한정판 피규어를 손전등처럼 비춰 보는 갤러리
+   PICTURE: 반타블랙 무대, 유리 케이스, 스크롤마다 얼굴·근육·사인으로 카메라가 다가감
+   COLOUR/TYPE: 반타블랙, 뼈색 글자, 케이지 빨강 / Archivo Black + Pretendard + Noto Sans JP
+   LAYOUT: 고정 3D 무대 → 스펙 시트 → 제작 7단계 가로 스크롤 → 파이터 선택 화면 */
+:root{color-scheme:dark;--bg:#07070a;--ink:#eeeae2;--body:#d4d1ca;--dim:#94918a;--red:#e0392c;--line:rgba(238,234,226,.14);--chip:rgba(255,255,255,.07);--glass:rgba(7,7,10,.74);--foot:#040406;--fade0:rgba(7,7,10,0);--fade1:rgba(7,7,10,.92)}
+</style>
+</head>
+<body>
+<canvas id="stage" class="stage" aria-label="3D 무대: 유리 케이스 속 피규어"></canvas>
+<div id="load"><div><span class="w">5JIDA</span><i><u></u></i></div></div>
+
+<nav>
+  <a class="logo w" href="index.html">5JIDA<small>BLACK COMBAT × OJIDA</small></a>
+  <div class="navr">
+    <div class="links"><a href="#d1" data-en="Detail" data-ja="ディテール" data-zh="细节">디테일</a><a href="#spec" data-en="Spec" data-ja="仕様" data-zh="规格">스펙</a><a href="#made" data-en="Made in Korea" data-ja="制作" data-zh="韩国制造">제작</a><a href="#lineup" data-en="Fighters" data-ja="ファイター" data-zh="格斗家">파이터 7종</a><a href="#guide" data-en="Guide" data-ja="ご案内" data-zh="须知">구매 안내</a></div>
+    <a class="cartl" href="https://5jida.com/order/basket.html" data-en="Cart" data-ja="カート" data-zh="购物车">장바구니</a>
+    <div class="lang" role="group" aria-label="언어"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="ja">JA</button><button data-l="zh">中文</button></div>
+  </div>
+</nav>
+<div class="rail" aria-hidden="true"></div>
+
+<style>
+.spec{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.spec th,.spec td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{color:var(--dim);font-weight:600;width:34%;padding-right:12px}
+.steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:20px}
+.steps li{flex:0 0 min(240px,72vw);scroll-snap-align:start;list-style:none;border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:18px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.steps li b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:30px;color:var(--red);line-height:1}
+.steps li span{font-weight:700;font-size:17px}
+.steps li small{color:var(--dim);font-size:13px}
+.steps{margin-inline:0;padding-inline:0}
+.arrows{display:flex;gap:8px;margin-top:4px}
+.arrows button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.arrows button:focus-visible{outline:2px solid var(--red)}
+.credits{font-size:14px;color:var(--dim);margin-top:16px}
+.credits b{color:var(--ink)}
+#made .blk,#lineup .blk{max-width:1180px;width:100%}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:8px}
+.gal img{flex:0 0 min(200px,46vw);aspect-ratio:1;object-fit:contain;border-radius:12px;scroll-snap-align:start;background:#111}
+.sel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:20px;align-items:stretch}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start}
+.fx{all:unset;cursor:pointer;aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#17171c,#09090c);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;transition:border-color .2s,transform .2s}
+.fx::before{content:attr(data-i);position:absolute;top:6px;left:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(32px,4.5vw,54px);color:rgba(238,234,226,.08);line-height:1}
+.fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.55;transition:opacity .2s}.fx[aria-pressed=true] img,.fx:hover img{opacity:.9}.fx b,.fx small{position:relative;text-shadow:0 1px 6px #000}
+.panel .ph{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#0d0d10;margin-bottom:12px}
+.fx b{font-size:14px;line-height:1.25}.fx small{font-size:12px;color:var(--dim)}
+.fx[aria-pressed=true]{border-color:var(--red);transform:translateY(-3px);background:linear-gradient(160deg,#2a1210,#09090c)}
+.fx:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);border-radius:20px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column}
+.panel .nick{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,5vw,60px);line-height:1;color:var(--red);margin:4px 0 10px;word-break:keep-all}
+.panel h3{font-size:24px;margin:0 0 4px}
+.panel .rom{color:var(--dim);font-size:14px;margin-bottom:16px}
+.panel .btns{margin-top:auto}
+
+.lead{font-size:16px;color:var(--body)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:8px}
+.pick img{width:64px;height:80px;object-fit:contain;background:#111;border-radius:8px;flex:none}
+.pick small{display:block;font-size:11px;color:var(--red);font-weight:700}.pick b{display:block;font-size:14px;line-height:1.3;margin:2px 0}.pick .price{font-weight:800}
+.three{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:18px 0 0}
+.three li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--glass);font-size:14px}.three b{color:var(--red);margin-right:8px;font-family:"Archivo Black",sans-serif;font-weight:400}
+.dt p{color:var(--body)}
+.shot{margin-top:16px;border-radius:16px;overflow:hidden;background:#0d0d10;border:1px solid var(--line)}
+.shot img{display:block;width:100%;max-height:44vh;object-fit:contain}
+.shot.sig{background:#111}.shot.sig img{max-height:40vh}
+.wide{max-width:1180px!important;width:100%}
+.specw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.price.big{font-size:30px;font-weight:800;margin:0}
+.caut{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--glass)}
+.caut summary{cursor:pointer;font-weight:700;min-height:28px}.caut ul{margin:10px 0 0;padding-left:18px;color:var(--dim);font-size:14px;line-height:1.7}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;margin-top:16px}
+.row figure{flex:0 0 min(300px,74vw);margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--glass)}
+.row img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0d0d10}
+.row figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}.row figcaption b{font-size:15px}.row figcaption small{font-size:12px;color:var(--dim)}
+.v3d{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0a0a0c;height:640px}.v3d iframe{display:block;width:100%;height:100%;border:0}.v3dcov{display:none;position:absolute;left:0;right:0;top:70px;bottom:78px;z-index:2;background:transparent}@media (pointer:coarse),(max-width:760px){.v3dcov{display:block}}.sd3{position:relative;height:360px;border-radius:16px;overflow:hidden;background:#0a0a0c;border:1px solid rgba(255,255,255,.1);margin:14px 0 6px}.sd3 iframe{display:block;width:100%;height:100%;border:0}.sd3 .cov{display:none;position:absolute;inset:0;z-index:1}.sd3 .sdph{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}.sd3.photo .sdph{display:block}.sd3 .sdtog{position:absolute;right:10px;top:10px;z-index:3;background:rgba(10,10,12,.7);color:#eeeae2;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;font:700 12px inherit;cursor:pointer}.sdnote{display:none;margin:6px 2px 10px;font-size:12px;line-height:1.6;color:var(--dim,#9d978c);word-break:keep-all}@media (pointer:coarse),(max-width:760px){.sd3 .cov{display:block}.sdnote{display:block}.sd3{height:320px}}.v3dnote{display:none;margin:14px 2px 0;font-size:12.5px;line-height:1.65;color:var(--dim,#9d978c);word-break:keep-all}@media (pointer:coarse),(max-width:760px){.v3dnote{display:block}}.v3dfull{margin-top:12px;display:inline-block}@media(max-width:600px){.v3d{height:74vh}}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin-top:0}
+.views figure{flex:none}.views figure:first-child{grid-column:span 2;grid-row:span 2}.views img{aspect-ratio:4/5}
+.sq figure{flex-basis:min(240px,62vw)}.sq img{aspect-ratio:1}
+.wide3 figure{flex-basis:min(360px,80vw)}.wide3 img{aspect-ratio:3/2}
+.his{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.his>div{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:16px}
+.his h4{margin:0 0 10px;font-size:13px;color:var(--red)}.his ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.his li b{display:block;font-size:15px}.his li span{font-size:13px;color:var(--dim)}
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.guide>div{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:16px}
+.guide small{color:var(--red);font-weight:700;font-size:11px}.guide b{display:block;font-size:17px;margin:6px 0}.guide p{font-size:14px;color:var(--body);margin:6px 0 0}
+.fin{margin-top:40px;text-align:center}.fin .big{font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--ink)}.fin .btns{justify-content:center}
+@media(max-width:900px){.specw{grid-template-columns:1fr}.his,.guide{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.his,.guide{grid-template-columns:1fr}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.views figure:first-child{grid-row:auto}.shot img{max-height:36vh}}
+.fx img{opacity:1!important;background:#0d0d10}.fx::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}.fx b,.fx small{z-index:1}
+@media(max-width:820px){.sel{grid-template-columns:1fr}}
+@media(max-width:600px){.board{gap:6px}.fx{padding:6px;border-radius:10px}.fx b{font-size:11px}.fx small{display:none}.fx::before{font-size:22px;left:6px}}
+</style>
+<main>
+  <section id="top" class="end">
+    <div class="blk reveal">
+      <div class="tag">MADE IN KOREA · THE FIRST CHAPTER</div>
+      <h1 class="w">VANTA<br>BLACK</h1>
+      <p class="lead" data-en="BLACK COMBAT 17 · 2026.11.21 · Made by AURA Studio" data-ja="BLACK COMBAT 17・2026.11.21・AURAスタジオ制作" data-zh="BLACK COMBAT 17 · 2026.11.21 · AURA 工作室制作">BLACK COMBAT 17 · 2026.11.21 · 아우라 스튜디오 제작</p>
+      <div class="two">
+        <div class="pick"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/0e263e3aa4fda35564178769a357dd07.jpg" alt="" loading="lazy" onerror="this.remove()"><div><small data-en="LINE 01 · PREMIUM" data-ja="LINE 01・PREMIUM" data-zh="LINE 01 · PREMIUM">LINE 01 · PREMIUM</small><b data-en="Choo Sung-hoon Premium Realistic Statue" data-ja="秋山成勲 プレミアム・リアルフィギュア" data-zh="秋山成勋 高端写实手办">추성훈 프리미엄 실사 피규어</b><span class="price">₩1,000,000</span></div></div>
+        <div class="pick"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/3a8561eae4459ac15b49b70bf3188231.jpg" alt="" loading="lazy" onerror="this.remove()"><div><small data-en="LINE 02 · 7 FIGHTERS" data-ja="LINE 02・7 FIGHTERS" data-zh="LINE 02 · 7 FIGHTERS">LINE 02 · 7 FIGHTERS</small><b data-en="7 Fighter Figures" data-ja="ファイターフィギュア7種" data-zh="7 款格斗家手办">파이터 피규어 7종</b><span class="price">₩99,000</span></div></div>
+      </div>
+      <div class="btns"><a class="btn" data-buy="84" data-hash="#buy" href="https://5jida.com/product/detail.html?product_no=84#buy" data-en="Buy now ↗" data-ja="購入する ↗" data-zh="立即购买 ↗">구매하기 ↗</a><a class="btn o" href="#lineup" data-en="Choose a fighter" data-ja="選手を選ぶ" data-zh="挑选选手">선수 고르기</a><a class="btn o" href="#spec" data-en="See it in 3D ↗" data-ja="3Dで詳しく見る ↗" data-zh="3D 细看 ↗">3D로 자세히 보기 ↗</a></div>
+      <div class="hint"><i></i><span data-en="Scroll to look closer" data-ja="スクロールで近くへ" data-zh="向下滑动，靠近细看">스크롤하면 가까이 다가갑니다</span></div>
+    </div>
+  </section>
+  <section id="story" class="mid">
+    <div class="blk reveal">
+      <div class="tag">THE FIRST CHAPTER</div>
+      <h2 data-en="Presence proven in the ring.&lt;br&gt;Now, kept as a work of art." data-ja="リングで証明した存在感。&lt;br&gt;いま、ひとつの作品として残る。" data-zh="在擂台上证明的存在感，&lt;br&gt;如今化为一件作品。">링 위에서 증명한 존재감.<br>이제, 하나의 작품으로 남다.</h2>
+      <p data-en="In the moment of the fight, every fighter writes their own story. We captured that intense presence, and each fighter&#x27;s personality, in a figure." data-ja="勝負の瞬間、選手たちは自分だけの物語をつくっていきます。その強烈な存在感と、選手ごとに異なる個性をフィギュアに込めました。" data-zh="比赛展开的那一刻，每位选手都在书写自己的故事。我们把那份强烈的存在感与各自不同的个性，都凝聚在手办之中。">승부가 펼쳐지는 순간, 선수들은 자신만의 이야기를 만들어갑니다. 그 강렬한 존재감과 선수마다 다른 개성을 피규어에 담았습니다.</p>
+      <p data-en="Black Combat&#x27;s fighters, Korean craftsmanship, and the hands of the artists who finish every detail. Precise modeling meets hand painting and finishing to make one collection." data-ja="ブラックコンバットの選手たち、韓国の制作技術、そしてディテールを仕上げる作家の手。精巧なモデリングと手作業の塗装・仕上げが出会い、ひとつのコレクションが完成します。" data-zh="Black Combat 的选手、韩国本土的制作技术，以及完成每处细节的匠人之手。精密建模与手工上色、收尾相结合，最终成就一套完整的收藏。">블랙컴뱃의 선수들, 국내 제작 기술, 그리고 디테일을 완성하는 작가들의 손길. 정교한 모델링, 수작업 도색과 마감이 만나 하나의 컬렉션으로 완성됩니다.</p>
+      <ol class="three">
+        <li><b>01</b><span data-en="Black Combat fighters" data-ja="ブラックコンバットの選手たち" data-zh="Black Combat 选手">블랙컴뱃의 선수들</span></li>
+        <li><b>02</b><span data-en="Made-in-Korea craft" data-ja="韓国の制作技術" data-zh="韩国制作技术">국내 제작 기술</span></li>
+        <li><b>03</b><span data-en="Artists&#x27; hands" data-ja="作家たちの手仕事" data-zh="匠人之手">작가들의 손길</span></li>
+      </ol>
+    </div>
+  </section>
+  <section id="d1" class="mid">
+    <div class="blk reveal dt">
+      <div class="tag">DETAIL 01 · HAIR · FACE</div>
+      <h2 data-en="Down to a single strand of hair,&lt;br&gt;every detail finished." data-ja="髪の毛一本まで、&lt;br&gt;ディテールを仕上げる。" data-zh="细致到每一根发丝，&lt;br&gt;成就完整细节。">한 올의 머리카락까지,<br>디테일을 완성하다.</h2>
+      <p data-en="From his signature beast-like hairstyle to eyebrows and beard rendered strand by strand. Precise modeling and layered painting bring out every feature." data-ja="野獣を思わせる独特のヘアスタイルから、一本一本繊細に表現した眉と髭まで。精巧なモデリングと段階的な塗装で人物の特徴を細かく表現しました。" data-zh="从令人联想到野兽的标志性发型，到一根根细腻刻画的眉毛与胡须。通过精密建模与分层上色，细致呈现人物特征。">야수를 연상시키는 특유의 헤어스타일부터 한 올 한 올 섬세하게 표현한 눈썹과 수염까지. 정교한 모델링과 단계별 도색을 통해 인물의 특징을 세밀하게 표현했습니다.</p><p data-en="The hair texture in particular was a key focus, kept intact through mass production. Every small part adds up to the unmistakable impression of Choo Sung-hoon." data-ja="特に髪の質感は、量産工程でもディテールを保つことに重点を置いた重要な要素です。小さな部分の積み重ねが、秋山成勲ならではの強烈な印象をつくります。" data-zh="尤其是发丝质感，是量产过程中也着重保留细节的关键要素。每一个细小部分汇聚起来，成就秋山成勋独有的强烈印象。">특히 머릿결은 양산 과정에서도 디테일을 유지하는 데 중점을 둔 핵심 요소입니다. 작은 부분 하나하나가 모여 추성훈만의 강렬한 인상을 완성합니다.</p>
+      <div class="shot"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/621d3d5e73db4a6ad8592f458a8aa90d.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+  <section id="d2" class="mid">
+    <div class="blk reveal dt">
+      <div class="tag">DETAIL 02 · BODY</div>
+      <h2 data-en="An intense moment&lt;br&gt;remembered over time." data-ja="時が経っても記憶に残る、&lt;br&gt;強烈な瞬間。" data-zh="历久弥新的&lt;br&gt;强烈瞬间。">시간이 지나도 기억될<br>강렬한 순간.</h2>
+      <p data-en="Built on the muscles and sculpted physique of his prime, the figure captures his body in three dimensions, right down to the scar on his chin and his torn biceps." data-ja="全盛期の筋肉と彫刻のような体型をもとに、身体の立体的な特徴を表現しました。あごに残る傷跡や断裂した上腕二頭筋の特徴まで反映し、実在の人物の身体的ディテールを込めました。" data-zh="以巅峰时期的肌肉与雕塑般的体型为基础，立体呈现身体特征。连下巴的伤疤与断裂的肱二头肌都如实反映，再现真实人物的身体细节。">전성기 시절의 근육과 조각 같은 체형을 바탕으로 신체의 입체적인 특징을 표현했습니다. 턱에 남은 흉터와 파열된 상완이두근의 특징까지 반영하여 실제 인물의 신체적 디테일을 담아냈습니다.</p><p data-en="Beyond simply showing muscle, we focused on what belongs to Choo Sung-hoon alone." data-ja="単なる筋肉表現を超え、秋山成勲という人物だけが持つ特徴に集中しました。" data-zh="不止于肌肉表现，更专注于秋山成勋独有的特征。">단순한 근육 표현을 넘어, 추성훈이라는 인물만이 가진 특징에 집중했습니다.</p>
+      <div class="shot"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/ea75354459c09cbf99617849e1c917f2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+  <section id="d3" class="mid">
+    <div class="blk reveal dt">
+      <div class="tag">DETAIL 03 · RING</div>
+      <h2 data-en="Beyond the figure,&lt;br&gt;the details of the space." data-ja="人物のディテールを超え、&lt;br&gt;空間のディテールまで。" data-zh="不止人物细节，&lt;br&gt;连空间细节也一并呈现。">인물의 디테일을 넘어,<br>공간의 디테일까지.</h2>
+      <p data-en="The craft does not stop at the figure itself. Objects recreate the details of the ring and form a single scene together with the figure." data-ja="秋山成勲フィギュアの完成度は、人物表現だけにとどまりません。オブジェでリングのディテールを再現し、フィギュアとともにひとつの場面を構成しました。" data-zh="秋山成勋手办的完成度不止于人物本身。我们用道具再现擂台细节，与手办共同构成一个完整场景。">추성훈 피규어의 완성도는 인물 표현에만 머무르지 않습니다. 오브제를 활용해 링의 디테일을 재현하고, 피규어와 함께 하나의 장면을 구성했습니다.</p><p data-en="Capturing both the fighter and the space around him raises the work to another level." data-ja="選手の存在感と、彼を取り巻く空間まで込めて作品の完成度を高めました。" data-zh="连同选手的存在感与其周围空间一并呈现，提升了作品的完成度。">선수의 존재감과 그를 둘러싼 공간까지 담아내어 작품의 완성도를 높였습니다.</p>
+      <div class="shot"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/8bbcfe8f6a1e40c8a20002c9bf39278b.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+  <section id="d4" class="mid">
+    <div class="blk reveal dt">
+      <div class="tag">DETAIL 04 · FEEDBACK</div>
+      <h2 data-en="The man&#x27;s own eye,&lt;br&gt;built into the work." data-ja="本人の視点まで、&lt;br&gt;作品に込める。" data-zh="连本人的视角，&lt;br&gt;也融入作品之中。">실제 인물의 시선까지<br>작품에 담다.</h2>
+      <p data-en="Choo Sung-hoon&#x27;s own feedback was actively reflected during production, refining the details so his features come through more faithfully." data-ja="秋山成勲本人のフィードバックを制作過程に積極的に反映しました。人物の特徴とディテールをより忠実に表現するため、細部の完成度を高める工程を重ねました。" data-zh="制作过程中积极采纳了秋山成勋本人的意见，并反复打磨细节，以更忠实地呈现人物特征。">추성훈 본인의 피드백을 제작 과정에 적극 반영했습니다. 인물의 특징과 디테일을 더욱 충실하게 표현하기 위해 세부적인 완성도를 높이는 과정을 거쳤습니다.</p><p data-en="The key details achieved in the sample were written into the production standard so mass-produced pieces keep them." data-ja="また、サンプルで実現した主要ディテールを量産でも維持できるよう、制作基準に反映しました。" data-zh="同时把样品中实现的主要细节纳入制作标准，确保量产时同样得以保留。">또한 샘플에서 구현한 주요 디테일을 양산 과정에서도 유지할 수 있도록 제작 기준에 반영했습니다.</p>
+      <div class="shot"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/6c568a0a1680876193010f58d267eafb.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+  <section id="sign" class="mid">
+    <div class="blk reveal dt">
+      <div class="tag">SIGNATURE · 추성훈 프리미엄</div>
+      <h2 data-en="Choo Sung-hoon&#x27;s signature,&lt;br&gt;inside the cage" data-ja="ケージの中に収めた&lt;br&gt;秋山成勲選手のサイン" data-zh="笼内珍藏的&lt;br&gt;秋山成勋亲笔签名">케이지 안에 담긴<br>추성훈 선수의 사인</h2>
+      <p data-en="The premium statue&#x27;s cage holds Choo Sung-hoon&#x27;s signature. Own the figure and his signature together as one piece." data-ja="プレミアム・リアルフィギュアのケージには、秋山成勲選手のサインが一緒に入ります。リングの存在感を込めたフィギュアと選手のサインを、ひとつの作品として所蔵してください。" data-zh="高端写实手办的笼内附有秋山成勋的签名。将承载擂台存在感的手办与选手签名作为一件作品珍藏。">프리미엄 실사 피규어의 케이지 안에는 추성훈 선수의 사인이 함께 들어갑니다. 링 위의 존재감을 담은 피규어와 선수의 사인을 하나의 작품으로 소장하세요.</p>
+      <div class="shot sig"><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/782b1f67d04e9853d8102d971a2d9b53.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      <p class="note" data-en="Shown is the signature design for the cage. Size and position may differ slightly on the actual product." data-ja="写真はケージに入るサインのデザインです。実際の製品ではサイズや位置が多少異なる場合があります。" data-zh="图片为笼内签名设计，实际产品的尺寸与位置可能略有不同。">사진은 케이지에 들어가는 사인 디자인입니다. 실제 제품에서는 크기와 위치가 조금 다를 수 있습니다.</p>
+    </div>
+  </section>
+  <section id="spec" class="mid">
+    <div class="blk reveal wide">
+      <div class="tag">PRODUCT SPECIFICATION</div>
+      <h2 data-en="Choo Sung-hoon Premium Realistic Statue" data-ja="秋山成勲 プレミアム・リアルフィギュア" data-zh="秋山成勋 高端写实手办">추성훈 프리미엄 실사 피규어</h2>
+      <div class="specw">
+        <div><p class="price big">₩1,000,000</p><table class="spec"><tbody><tr><th data-en="Size" data-ja="サイズ" data-zh="尺寸">제품 규격</th><td class="price">217.4 × 217.4 × 325.8 mm</td></tr><tr><th data-en="Weight" data-ja="重量" data-zh="重量">제품 중량</th><td class="price">1,734 g</td></tr><tr><th data-en="Material" data-ja="素材" data-zh="材质">주요 소재</th><td data-en="Urethane resin" data-ja="ウレタンレジン" data-zh="聚氨酯树脂">우레탄 레진</td></tr><tr><th data-en="Maker" data-ja="制作会社" data-zh="制作方">제작사</th><td data-en="AURA Studio Co., Ltd." data-ja="株式会社AURAスタジオ" data-zh="AURA 工作室株式会社">주식회사 아우라 스튜디오</td></tr><tr><th data-en="Country" data-ja="製造国" data-zh="产地">제조국</th><td data-en="Republic of Korea" data-ja="大韓民国" data-zh="韩国">대한민국</td></tr><tr><th data-en="Age" data-ja="対象年齢" data-zh="适用年龄">권장 사용 연령</th><td data-en="14+" data-ja="14歳以上" data-zh="14 岁以上">14세 이상</td></tr><tr><th data-en="Use" data-ja="用途" data-zh="用途">제품 용도</th><td data-en="Collection and display" data-ja="収集・展示用" data-zh="收藏及陈列">수집 및 전시용</td></tr><tr><th data-en="Shipping" data-ja="配送" data-zh="配送">배송</th><td data-en="Ships in order from early December; all orders targeted by early February 2027" data-ja="12月上旬から順次発送、2027年2月上旬までに全件発送予定" data-zh="12 月初起依次发货，预计 2027 年 2 月初前全部发出">12월 초부터 순차 배송, 2027년 2월 초까지 전체 배송 완료 목표</td></tr></tbody></table>
+        <p class="note" data-en="Size and weight may vary slightly depending on production." data-ja="製品のサイズ・重量は制作過程により若干の誤差が生じる場合があります。" data-zh="产品尺寸及重量可能因制作过程存在少许误差。">제품 규격 및 중량은 제작 과정에 따라 약간의 오차가 발생할 수 있습니다.</p>
+        <details class="caut"><summary data-en="Product notes and cautions" data-ja="製品案内および注意事項" data-zh="产品说明及注意事项">제품 안내 및 주의사항</summary><ul><li data-en="This is a collectible figure for ages 14+, made for collection and display. It is not a toy for children." data-ja="本製品は14歳以上の収集・展示を目的としたフィギュアで、子ども向けの玩具ではありません。" data-zh="本产品为 14 岁以上收藏及陈列用手办，并非儿童玩具。">본 제품은 14세 이상 수집 및 전시를 목적으로 제작된 피규어로, 어린이용 완구가 아닙니다.</li><li data-en="Keep out of reach of children." data-ja="お子様の手の届かない場所に保管してください。" data-zh="请放在儿童接触不到的地方。">어린이의 손이 닿지 않는 곳에 보관하십시오.</li><li data-en="Handle with care: strong impact can break the product." data-ja="製品の特性上、強い衝撃を受けると破損する恐れがあるため取り扱いにご注意ください。" data-zh="产品受到强烈冲击可能破损，请小心取放。">제품의 특성상 강한 충격을 받으면 파손될 수 있으므로 취급에 주의하십시오.</li><li data-en="Broken parts may have sharp edges." data-ja="破損した部分は鋭くなる場合があるためご注意ください。" data-zh="破损部位可能出现尖锐边缘，请注意。">파손된 부위에 날카로운 부분이 발생할 수 있으므로 주의하십시오.</li><li data-en="Given its weight, display it on a flat, stable surface." data-ja="製品の重さを考慮し、平らで安定した場所に展示してください。" data-zh="考虑到产品重量，请陈列在平稳的位置。">제품의 무게를 고려하여 평평하고 안정적인 장소에 전시하십시오.</li><li data-en="Take care to avoid injury or damage from dropping or tipping over." data-ja="落下や転倒によるけが・破損にご注意ください。" data-zh="请注意防止跌落或倾倒造成的伤害与破损。">제품의 낙하 및 전도로 인한 부상이나 파손에 주의하십시오.</li><li data-en="Keep away from direct sunlight and high heat." data-ja="直射日光や高温を避けて保管してください。" data-zh="请避免阳光直射及高温环境。">직사광선 및 고온을 피하여 보관하십시오.</li><li data-en="Slight differences in appearance may occur due to the production and finishing process." data-ja="制作・仕上げ工程の特性上、外観にわずかな差が生じる場合があります。" data-zh="由于制作与收尾工艺特性，外观可能存在细微差异。">제품은 제작 및 마감 과정의 특성에 따라 미세한 외관 차이가 발생할 수 있습니다.</li><li data-en="Size and weight may vary slightly." data-ja="製品のサイズ・重量には若干の誤差がある場合があります。" data-zh="产品尺寸及重量可能存在少许误差。">제품 규격 및 중량에는 약간의 오차가 있을 수 있습니다.</li></ul></details>
+        <div class="btns"><a class="btn" data-buy="84" data-hash="#buy" href="https://5jida.com/product/detail.html?product_no=84#buy" data-en="Buy now ↗" data-ja="購入する ↗" data-zh="立即购买 ↗">구매하기 ↗</a></div></div>
+        <div class="v3dw"><div class="v3d"><iframe src="chu-viewer.html?embed=1&amp;view=face" title="추성훈 피규어 3D" loading="lazy" allow="fullscreen"></iframe><div class="v3dcov" aria-hidden="true"></div></div><p class="v3dnote" data-en="On mobile, an optimized 3D model is shown to save data. To see the sculptor’s original detail (skin texture, hair, engraved shorts) exactly as crafted, please view it on a PC." data-ja="モバイルでは通信量に配慮し、最適化した3Dモデルを表示しています。原型師が造形したディテール（肌の質感・髪・トランクスの刻印）をそのままご覧いただくには、PCでご確認ください。" data-zh="为节省流量，手机端显示的是优化后的3D模型。如需完整欣赏雕塑师打造的原始细节（皮肤纹理·发丝·短裤刻字），请使用电脑浏览。">모바일에서는 데이터 용량을 고려해 최적화된 3D 모델을 보여 드립니다. 작가가 조각한 원본 디테일(피부 결·머리카락·바지 각인)을 그대로 감상하시려면 PC에서 확인해 주세요.</p><a class="btn o v3dfull" href="chu-viewer.html" data-en="Open full screen ↗" data-ja="全画面で見る ↗" data-zh="全屏查看 ↗">전체 화면으로 보기 ↗</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="made" class="mid">
+    <div class="blk reveal wide" data-ui>
+      <div class="tag">DETAIL 05 · MADE IN KOREA</div>
+      <h2 data-en="Shaped by technology,&lt;br&gt;finished by the artist&#x27;s hand." data-ja="技術でかたちをつくり、&lt;br&gt;作家の手で仕上げる。" data-zh="以技术塑形，&lt;br&gt;以匠人之手完成。">기술로 형태를 만들고,<br>작가의 손길로 완성하다.</h2>
+      <p data-en="A premium figure where Korean craft meets the fine touch of its artists: precise modeling, resin casting, several rounds of painting and a coating finish. Skin tone, vitality and fine features are built up step by step to bring out depth and detail." data-ja="韓国の制作技術と作家たちの繊細な表現力が出会って完成するプレミアムフィギュア。精巧なモデリングとレジン複製、複数段階の塗装とコーティング仕上げを経て完成します。肌のトーンや血色、細かな特徴を段階的に表現し、人物の立体感とディテールを生かしました。" data-zh="韩国制作技术与匠人细腻表现力相结合的高端手办。历经精密建模、树脂翻模、多道上色与涂层收尾而成。尤其肤色、气色与细部特征均分阶段呈现，让人物更立体、更有细节。">국내 제작 기술과 작가들의 섬세한 표현력이 만나 완성되는 프리미엄 피규어. 정교한 모델링과 레진 복제, 여러 단계의 도색과 코팅 마감을 거쳐 완성됩니다. 특히 피부톤과 생기, 세부적인 특징을 단계적으로 표현하여 인물의 입체감과 디테일을 살렸습니다.</p>
+      <ol class="steps" id="steps"><li><b>1</b><span data-en="Precise modeling and sculpting" data-ja="精巧なモデリング・造形" data-zh="精密建模与造型">정교한 모델링 및 형상 제작</span><small>STEP 01 / 07</small></li><li><b>2</b><span data-en="Urethane resin casting" data-ja="ウレタンレジン複製" data-zh="聚氨酯树脂翻模">우레탄 레진 복제</span><small>STEP 02 / 07</small></li><li><b>3</b><span data-en="First paint" data-ja="1次塗装" data-zh="第一次上色">1차 도색</span><small data-en="Skin tone" data-ja="肌のトーン" data-zh="肤色表现">피부톤 표현</small></li><li><b>4</b><span data-en="Second paint" data-ja="2次塗装" data-zh="第二次上色">2차 도색</span><small data-en="Skin vitality" data-ja="肌の血色" data-zh="肌肤气色">피부 생기 표현</small></li><li><b>5</b><span data-en="Third paint" data-ja="3次塗装" data-zh="第三次上色">3차 도색</span><small data-en="Fine details" data-ja="細部ディテール" data-zh="细节刻画">세부 디테일 표현</small></li><li><b>6</b><span data-en="Coating finish" data-ja="コーティング仕上げ" data-zh="涂层收尾">코팅 마감</span><small>STEP 06 / 07</small></li><li><b>7</b><span data-en="Final assembly" data-ja="最終組立" data-zh="最终组装">최종 조립</span><small>STEP 07 / 07</small></li></ol>
+      <div class="tag" style="margin-top:28px">MAKING · <span data-en="Finished by hand" data-ja="作家の手で仕上げる" data-zh="匠人之手">작가의 손길로 완성하다</span></div>
+      <div class="row mk" id="mk"><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/26ccc2c31b47be4e15a0a8a576ceaeb3.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 01 · Modeling and sculpting" data-ja="STEP 01・モデリング・造形" data-zh="STEP 01 · 建模与造型">STEP 01 · 정교한 모델링 및 형상 제작</small><b data-en="Sculpting the face and hair digitally" data-ja="顔とヘアスタイルをデジタルで造形" data-zh="以数字方式塑造面部与发型">얼굴과 헤어스타일을 디지털로 조형</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/38292dfeec40102bbd2f6ec9b07c6a90.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 01 · Modeling and sculpting" data-ja="STEP 01・モデリング・造形" data-zh="STEP 01 · 建模与造型">STEP 01 · 정교한 모델링 및 형상 제작</small><b data-en="Down to every wrinkle around the eyes" data-ja="目元のしわ一本まで" data-zh="连眼角的每一道皱纹">눈가의 주름 하나까지</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/95a04c0374ba5c5da17c6098a624fa19.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 01 · Modeling and sculpting" data-ja="STEP 01・モデリング・造形" data-zh="STEP 01 · 建模与造型">STEP 01 · 정교한 모델링 및 형상 제작</small><b data-en="Hair, strand by strand" data-ja="髪の毛を一本一本" data-zh="一根根发丝">머리카락 한 올 한 올</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/b11cb61c42051889a86802d9be0fc816.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 01 · Modeling and sculpting" data-ja="STEP 01・モデリング・造形" data-zh="STEP 01 · 建模与造型">STEP 01 · 정교한 모델링 및 형상 제작</small><b data-en="The muscles and build of his prime" data-ja="全盛期の筋肉と体型" data-zh="巅峰时期的肌肉与体型">전성기 시절의 근육과 체형</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/b21b5c920896524b0c09d34f84bcfafa.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 02 · Resin casting" data-ja="STEP 02・ウレタンレジン複製" data-zh="STEP 02 · 聚氨酯树脂翻模">STEP 02 · 우레탄 레진 복제</small><b data-en="Resin-cast upper body, before painting" data-ja="レジンで複製した上半身・塗装前" data-zh="树脂翻模的上半身 · 上色前">우레탄 레진으로 복제한 상체 · 도색 전</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/a876fc1b7c6298f78773754aef0d18d3.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 03 · First paint: skin tone" data-ja="STEP 03・1次塗装 — 肌のトーン" data-zh="STEP 03 · 第一次上色：肤色">STEP 03 · 1차 도색 — 피부톤 표현</small><b data-en="Skin tone laid on by brush" data-ja="筆でのせる肌のトーン" data-zh="用画笔铺上肤色">붓으로 올리는 피부톤</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/b3315c8098110b9cda705fef91e10521.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="STEP 04 · Second paint: vitality" data-ja="STEP 04・2次塗装 — 肌の血色" data-zh="STEP 04 · 第二次上色：气色">STEP 04 · 2차 도색 — 피부 생기 표현</small><b data-en="Life added along the grain of the muscle" data-ja="筋肉の流れに沿って加える血色" data-zh="顺着肌理增添生气">근육 결을 따라 더하는 생기</b></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/1324236765de9b763b74f4b3b404ed58.jpg" alt="" loading="lazy" onerror="this.remove()"><figcaption><small data-en="COMPLETE" data-ja="COMPLETE・完成" data-zh="COMPLETE · 完成">COMPLETE · 완성</small><b data-en="Finished, with the ring objects" data-ja="リングのオブジェとともに完成した姿" data-zh="与擂台道具一同完成的样子">링 오브제와 함께 완성된 모습</b></figcaption></figure></div>
+      <div class="arrows"><button data-row="mk" data-d="-1" aria-label="이전">←</button><button data-row="mk" data-d="1" aria-label="다음">→</button></div>
+      <p class="note" data-en="Stills from video shot alongside the real production. Steps 05 to 07 (third paint, coating, final assembly) complete the piece." data-ja="実際の制作過程をそばで撮影した映像から切り出した写真です。STEP 05 3次塗装・STEP 06 コーティング・STEP 07 最終組立を経て完成します。" data-zh="以上图片截自制作现场拍摄的视频。之后再经过 STEP 05 第三次上色、STEP 06 涂层收尾、STEP 07 最终组装完成。">실제 제작 과정을 옆에서 촬영한 영상에서 옮긴 사진입니다. STEP 05 3차 도색 · STEP 06 코팅 마감 · STEP 07 최종 조립을 거쳐 완성됩니다.</p>
+    </div>
+  </section>
+  <section id="aura" class="mid">
+    <div class="blk reveal wide">
+      <div class="tag">CRAFTED IN KOREA · AURA STUDIO</div>
+      <h2 data-en="The difference in detail&lt;br&gt;makes the value of the work." data-ja="ディテールの差が、&lt;br&gt;作品の価値をつくる。" data-zh="细节的差异，&lt;br&gt;成就作品的价值。">디테일의 차이가<br>작품의 가치를 만듭니다.</h2>
+      <p data-en="AURA Studio makes figures and sculptures with Korean artists&#x27; sculpting skill and its own production system, combining precise modeling, resin casting and step-by-step hand painting and finishing." data-ja="AURAスタジオは、韓国の作家たちの造形技術と自社生産システムをもとに、フィギュアやさまざまな造形物を制作する専門スタジオです。精巧なモデリング、レジン複製、段階的な手作業の塗装と仕上げを組み合わせ、作品の完成度を高めます。" data-zh="AURA 工作室凭借韩国匠人的造型技术与自有生产体系，专业制作手办及各类造型作品。结合精密建模、树脂翻模与分阶段手工上色、收尾工艺，不断提升作品完成度。">아우라 스튜디오는 국내 작가들의 조형 기술과 자체 생산 시스템을 바탕으로 피규어와 다양한 조형물을 제작하는 전문 스튜디오입니다. 정교한 모델링 기술과 레진 복제, 단계별 수작업 도색 및 마감 기술을 결합하여 작품의 완성도를 높입니다.</p>
+      <div class="his"><div><h4 data-en="Music · Entertainment" data-ja="音楽・エンタメ" data-zh="音乐 · 娱乐">음악 · 엔터테인먼트</h4><ul><li><b data-en="IU" data-ja="IU" data-zh="IU">아이유(IU)</b><span data-en="Limited Tokyo concert figures and goods" data-ja="東京コンサート限定フィギュア・グッズ制作" data-zh="东京演唱会限定手办及周边">도쿄 콘서트 한정판 피규어 및 굿즈 제작</span></li><li><b data-en="Japanese actress Rena" data-ja="女優 レナ" data-zh="日本演员 Rena">일본 배우 레나</b><span data-en="Portrait figure" data-ja="人物フィギュア制作" data-zh="人物手办">인물 피규어 제작</span></li></ul></div><div><h4 data-en="Esports · Games" data-ja="eスポーツ・ゲーム" data-zh="电竞 · 游戏">e스포츠 · 게임</h4><ul><li><b data-en="SKT1" data-ja="SKT1" data-zh="SKT1">SKT1</b><span data-en="VIP-only limited figure" data-ja="VIP専用限定フィギュア制作" data-zh="VIP 专属限定手办">VIP 전용 한정판 피규어 제작</span></li><li><b data-en="SKT1" data-ja="SKT1" data-zh="SKT1">SKT1</b><span data-en="2025 Worlds championship figure" data-ja="2025ワールズ優勝記念フィギュア制作" data-zh="2025 全球总决赛夺冠纪念手办">2025 월즈 우승 기념 피규어 제작</span></li><li><b data-en="Riot Games" data-ja="ライアットゲームズ" data-zh="Riot Games">라이엇 게임즈</b><span data-en="Goods, figures, ad and pop-up props" data-ja="グッズ・フィギュア、広告・ポップアップ小道具を多数制作" data-zh="周边、手办及广告、快闪店道具">굿즈 및 피규어, 광고·팝업 소품 다수 제작</span></li></ul></div><div><h4 data-en="Sports" data-ja="スポーツ" data-zh="体育">스포츠</h4><ul><li><b data-en="Manny Pacquiao" data-ja="マニー・パッキャオ" data-zh="曼尼·帕奎奥">매니 파퀴아오</b><span data-en="Exclusive limited figure" data-ja="専用限定フィギュア制作" data-zh="专属限定手办">전용 한정판 피규어 제작</span></li><li><b data-en="KT Wiz" data-ja="KTウィズ" data-zh="KT Wiz">KT 위즈</b><span data-en="SD figures of the baseball team" data-ja="野球選手団のSDフィギュア制作" data-zh="棒球队 SD 手办">야구선수단 SD 피규어 제작</span></li></ul></div><div><h4 data-en="Culture · Art" data-ja="文化・芸術" data-zh="文化 · 艺术">문화 · 예술</h4><ul><li><b data-en="Hyundai Dept. Store &#x27;Beauty of Korea&#x27;" data-ja="現代百貨店「韓国の美」" data-zh="现代百货「韩国之美」">현대백화점 '한국의 미'</b><span data-en="Figures of great Koreans" data-ja="韓国偉人フィギュア制作" data-zh="韩国伟人手办">한국위인전 피규어 제작</span></li><li><b data-en="Admiral Yi Sun-sin folk art show" data-ja="忠武公 李舜臣 民画展" data-zh="忠武公李舜臣民画展">충무공 이순신 민화전</b><span data-en="Admiral Yi Sun-sin figure" data-ja="李舜臣将軍フィギュア制作" data-zh="李舜臣将军手办">이순신 장군 피규어 제작</span></li></ul></div></div>
+      <p class="note" data-en="From the precision of realistic statues to the character of SD figures, built on Korean craft and our artists&#x27; experience." data-ja="リアルフィギュアの精巧さからSDフィギュアの個性まで。韓国の制作技術と作家たちの経験で仕上げます。" data-zh="从写实手办的精致，到 SD 手办的个性，皆以韩国制作技术与匠人经验打造。">실사 피규어의 정교함부터 SD 피규어의 개성까지. 국내 제작 기술과 작가들의 경험을 바탕으로 완성합니다.</p>
+    </div>
+  </section>
+  <section id="lineup" class="mid">
+    <div class="blk reveal wide" data-ui>
+      <div class="tag">LINE 02 · FIGHTER FIGURE · ₩99,000</div>
+      <h2 data-en="Choose your fighter" data-ja="ファイターを選べ" data-zh="选择你的格斗家">원하는 선수를 고르세요</h2>
+      <p data-en="Five champions, Choo Sung-hoon and the Black Combat CEO. Pick any of the seven, one figure per fighter." data-ja="5人のチャンピオンと秋山成勲、そしてブラックコンバット代表。7種から1人ずつ選んで購入できます。1選手につき1体。" data-zh="5 位冠军、秋山成勋，以及 Black Combat 代表。7 款可逐一挑选购买，每位选手 1 款手办。">챔피언 5명과 추성훈, 그리고 검정 대표. 7종을 한 명씩 골라 살 수 있습니다. 선수 1명 = 피규어 1개.</p>
+      <div class="sel">
+        <div class="board" id="board"></div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section id="sd" class="mid">
+    <div class="blk reveal wide" data-ui>
+      <div class="tag">FIGHTER DETAIL</div>
+      <h2 data-en="Small in size, full in detail" data-ja="小さくてもディテールはそのまま" data-zh="小巧依旧，细节不减">작아도 디테일은 그대로</h2>
+      <p data-en="The fine techniques of our realistic statues carry over to the SD figures, so each fighter&#x27;s features and personality show even at a small size." data-ja="リアルフィギュアの繊細な表現技術をSDフィギュアに取り入れ、小さなサイズでも選手ごとの特徴と個性を込めました。" data-zh="把写实手办的细腻工艺运用到 SD 手办上，即使尺寸小巧，也能呈现每位选手不同的特征与个性。">실사 피규어의 섬세한 표현 기술을 SD 피규어에 접목해, 작은 크기에서도 선수마다 다른 특징과 개성을 담았습니다.</p>
+      <div class="row sq"><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/bce68c6550997a8f59c9fc3752b49bcb.jpg" alt="챔피언 벨트" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Champion belt" data-ja="チャンピオンベルト" data-zh="冠军腰带">챔피언 벨트</b><small data-en="Lion emblem and buckle in gold" data-ja="獅子のエンブレムとバックルを金色で" data-zh="金色狮子徽章与带扣">사자 엠블럼과 버클 장식을 금빛으로</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/2ad357aab68a5e3d9f4d8f96054e947b.jpg" alt="도복 패치" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Dobok patches" data-ja="道着パッチ" data-zh="道服徽章">도복 패치</b><small data-en="Korean, Japanese and Black Combat patches on Choo&#x27;s dobok" data-ja="秋山成勲の道着の太極旗・日章旗・ブラックコンバットのパッチ" data-zh="秋山成勋道服上的韩国、日本国旗与 Black Combat 徽章">추성훈 도복의 태극기·일장기·블랙컴뱃 패치</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/e75267e353128187b3c9b93fce8c3ad8.jpg" alt="햄버거 선글라스" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Burger sunglasses" data-ja="ハンバーガーサングラス" data-zh="汉堡墨镜">햄버거 선글라스</b><small data-en="Captain Korea Jung Han-guk&#x27;s signature prop" data-ja="キャプテンコリア チョン・ハングクのシグネチャー小物" data-zh="「韩国队长」郑韩国的标志性道具">캡틴코리아 정한국의 시그니처 소품</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/7cb9b6230da2c186e3a7100d86403d93.jpg" alt="등 문신 · VANTABLACK" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Back tattoo · VANTABLACK" data-ja="背中のタトゥー・VANTABLACK" data-zh="背部纹身 · VANTABLACK">등 문신 · VANTABLACK</b><small data-en="Tusin Kim Jae-woong&#x27;s tattoo and VANTABLACK waistband" data-ja="闘神 キム・ジェウンのタトゥーとVANTABLACKのウエストバンド" data-zh="「斗神」金在雄的纹身与 VANTABLACK 腰带">투신 김재웅의 문신과 VANTABLACK 허리띠</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/03432529aad3a9ab7be351e0fb5655cd.jpg" alt="포효" loading="lazy" onerror="this.remove()"><figcaption><b data-en="The roar" data-ja="咆哮" data-zh="咆哮">포효</b><small data-en="King Kong Oh Il-hak&#x27;s sculpted expression" data-ja="キングコング オ・イルハクの表情造形" data-zh="「金刚」吴日鹤的表情造型">킹콩 오일학의 표정 조형</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/dd09160ed41f2f4907f7bcc10936f7fc.jpg" alt="헤어" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Hair" data-ja="ヘア" data-zh="发型">헤어</b><small data-en="Umawang Woo Sung-hoon&#x27;s wavy hair" data-ja="牛魔王 ウ・ソンフンのウェーブヘア" data-zh="「牛魔王」禹成勋的波浪发丝">우마왕 우성훈의 웨이브 머리 결</small></figcaption></figure></div>
+    </div>
+  </section>
+  <section id="sdmake" class="mid">
+    <div class="blk reveal wide" data-ui>
+      <div class="tag">SD MAKING</div>
+      <h2 data-en="Statue-grade craft, in SD size" data-ja="リアルフィギュアの技術をSDフィギュアに" data-zh="将写实手办的工艺用于 SD 手办">실사 피규어의 기술을 SD 피규어에</h2>
+      <div class="row mk" id="sdm"><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/6b014c20d33dc79ecc71cc124ef2fd52.jpg" alt="형상 다듬기" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Shaping" data-ja="形の調整" data-zh="修整造型">형상 다듬기</b><small data-en="Refining the SD figure by hand before painting" data-ja="塗装前のSDフィギュアを手で整える" data-zh="上色前手工修整 SD 手办">도색 전 SD 피규어를 손으로 다듬기</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/a8bd478a85314df7bcf4a72f880f9d78.jpg" alt="1차 도색 · 피부톤" loading="lazy" onerror="this.remove()"><figcaption><b data-en="First paint · skin tone" data-ja="1次塗装・肌のトーン" data-zh="第一次上色 · 肤色">1차 도색 · 피부톤</b><small data-en="SD figure with its base skin tone" data-ja="肌の下地色をのせたSDフィギュア" data-zh="铺上肤色底色的 SD 手办">피부톤 밑색을 올린 SD 피규어</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/cca6b84210cdba732cdac755a5ecd3df.jpg" alt="세부 도색" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Detail painting" data-ja="細部塗装" data-zh="细节上色">세부 도색</b><small data-en="Painting the face with a fine brush" data-ja="細い筆で描く顔" data-zh="用细笔描绘面部">가는 붓으로 그리는 얼굴</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/0e94a6860013cdd36e933701508a5637.jpg" alt="세부 도색" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Detail painting" data-ja="細部塗装" data-zh="细节上色">세부 도색</b><small data-en="Even the tattoos covering the arm" data-ja="腕を覆うタトゥーまで" data-zh="连覆盖手臂的纹身">팔을 덮은 문신까지</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/33de4dcb0950be82a142cddb0cf737a0.jpg" alt="세부 도색" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Detail painting" data-ja="細部塗装" data-zh="细节上色">세부 도색</b><small data-en="The champion belt buckle" data-ja="チャンピオンベルトのバックル" data-zh="冠军腰带带扣">챔피언 벨트 버클</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/cc8cb1e3be91d5d6c78f61a91e77660f.jpg" alt="조립" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Assembly" data-ja="組立" data-zh="组装">조립</b><small data-en="Attaching the champion belt" data-ja="チャンピオンベルトの取り付け" data-zh="安装冠军腰带">챔피언 벨트 부착</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/65eeace093525807f0f720f53699d63c.jpg" alt="완성" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Complete" data-ja="完成" data-zh="完成">완성</b><small data-en="King Kong · Umawang · Captain Korea" data-ja="キングコング・牛魔王・キャプテンコリア" data-zh="金刚 · 牛魔王 · 韩国队长">킹콩 · 우마왕 · 캡틴코리아</small></figcaption></figure></div>
+      <div class="arrows"><button data-row="sdm" data-d="-1" aria-label="이전">←</button><button data-row="sdm" data-d="1" aria-label="다음">→</button></div>
+      <p class="note" data-en="Stills from video shot alongside the real production." data-ja="実際の制作過程をそばで撮影した映像から切り出した写真です。" data-zh="以上图片截自制作现场拍摄的视频。">실제 제작 과정을 옆에서 촬영한 영상에서 옮긴 사진입니다.</p>
+    </div>
+  </section>
+  <section id="display" class="mid">
+    <div class="blk reveal wide" data-ui>
+      <div class="tag">DISPLAY</div>
+      <h2 data-en="A champion wherever it stands" data-ja="どこに置いてもチャンピオン" data-zh="放在哪里都是冠军">어디에 둬도 챔피언</h2>
+      <p data-en="On a desk, a bookshelf or in a glass cabinet, line up all seven." data-ja="机の上、本棚の一段、ガラスケース。7人を並べてみてください。" data-zh="书桌、书架、玻璃展柜，把七位并排摆起来吧。">책상 위, 책장 한 칸, 유리 진열장. 일곱 명을 나란히 세워 보세요.</p>
+      <div class="row wide3"><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/b407e50348aad3643e15d18d71b3b7a4.jpg" alt="책상 위의 일곱 주인공" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Seven heroes on the desk" data-ja="机の上の7人の主役" data-zh="书桌上的七位主角">책상 위의 일곱 주인공</b><small data-en="Staged image" data-ja="演出イメージ" data-zh="效果图">연출 이미지</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/dadca8fbee9f1c06e08dc1f877a244df.jpg" alt="서재 속 작은 컬렉션" loading="lazy" onerror="this.remove()"><figcaption><b data-en="A small collection in the study" data-ja="書斎の小さなコレクション" data-zh="书房里的小小收藏">서재 속 작은 컬렉션</b><small data-en="Staged image" data-ja="演出イメージ" data-zh="效果图">연출 이미지</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/5563d830964481db3c1e29342ca6d409.jpg" alt="체육관 트로피 선반" loading="lazy" onerror="this.remove()"><figcaption><b data-en="The gym trophy shelf" data-ja="ジムのトロフィー棚" data-zh="健身房奖杯架">체육관 트로피 선반</b><small data-en="Staged image" data-ja="演出イメージ" data-zh="效果图">연출 이미지</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/ccfcc8b382079cedd7c1ebc215e77075.jpg" alt="모니터 옆, 투신" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Tusin, by the monitor" data-ja="モニターの横に、闘神" data-zh="显示器旁的斗神">모니터 옆, 투신</b><small data-en="Staged image" data-ja="演出イメージ" data-zh="效果图">연출 이미지</small></figcaption></figure><figure><img src="https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/594541b9887046e172a0187d1690e913.jpg" alt="명함꽂이 옆, 투신" loading="lazy" onerror="this.remove()"><figcaption><b data-en="Tusin, by the card holder" data-ja="名刺立ての横に、闘神" data-zh="名片架旁的斗神">명함꽂이 옆, 투신</b><small data-en="Staged image" data-ja="演出イメージ" data-zh="效果图">연출 이미지</small></figcaption></figure></div>
+      <p class="note" data-en="Display shots are staged images made from real product photos. Cabinets and props are not included." data-ja="展示写真は実際の商品写真で作成した演出イメージです。ケース・小物は付属しません。" data-zh="陈列图为使用实物照片制作的效果图，展柜及道具不包含在内。">진열 사진은 실제 상품 사진으로 만든 연출 이미지입니다. 진열장·소품은 구성에 포함되지 않습니다.</p>
+    </div>
+  </section>
+  <section id="guide" class="mid">
+    <div class="blk reveal wide">
+      <div class="tag">GUIDE</div>
+      <h2 data-en="Before you buy" data-ja="ご購入案内" data-zh="购买须知">구매 안내</h2>
+      <div class="guide">
+        <div><small>01 · PACKING</small><b data-en="Safe packing" data-ja="安全梱包" data-zh="安全包装">안전 포장</b><p data-en="Each figure is wrapped in cushioning and shipped double-boxed." data-ja="フィギュアは緩衝材で包み、二重箱でお送りします。" data-zh="手办以缓冲材料包裹，双层箱发货。">피규어는 완충재로 감싸 이중 박스로 보냅니다.</p></div>
+        <div><small>02 · SHIPPING</small><b data-en="Shipping" data-ja="配送スケジュール" data-zh="配送时间">배송 일정</b><p data-en="7 fighter figures: shipping in order since Mon Nov 23, all within December" data-ja="ファイターフィギュア7種：11月23日（月）から生産後すぐに順次発送、12月中に全件発送完了" data-zh="7 款格斗家手办：11 月 23 日（周一）起生产后依次发货，12 月内全部发完">파이터 피규어 7종: 11월 23일(월)부터 생산 후 바로 순차 배송, 12월 내 전체 배송 완료</p><p data-en="Choo Sung-hoon Premium: shipping in order from early December, all targeted by early February 2027" data-ja="秋山成勲プレミアム：12月上旬から順次発送、2027年2月上旬までに全件発送予定" data-zh="秋山成勋高端款：12 月初起依次发货，预计 2027 年 2 月初前全部发完">추성훈 프리미엄: 12월 초부터 순차 배송, 2027년 2월 초까지 전체 배송 완료 목표</p></div>
+        <div><small>03 · EXCHANGE</small><b data-en="Damage or defects" data-ja="破損・不良の交換" data-zh="破损 · 瑕疵换货">파손 · 불량 교환</b><p data-en="Contact customer service with photos within 7 days of delivery." data-ja="受け取りから7日以内に、写真を添えてカスタマーセンターへお申し込みください。" data-zh="请在收货 7 日内附照片联系客服。">받은 날부터 7일 안에 사진과 함께 고객센터로 접수해 주세요.</p></div>
+        <div><small>04 · CONTACT</small><b data-en="Customer service +82 70-7609-2345" data-ja="カスタマーセンター 070-7609-2345" data-zh="客服 070-7609-2345">고객센터 070-7609-2345</b><p data-en="Weekdays 10:00–18:00 (KST) · lunch 12:00–13:00 · closed weekends and holidays" data-ja="平日10:00〜18:00・昼休み12:00〜13:00・土日祝休み" data-zh="工作日 10:00–18:00（韩国时间）· 午休 12:00–13:00 · 周末及节假日休息">평일 10:00–18:00 · 점심 12:00–13:00 · 토·일·공휴일 휴무</p></div>
+      </div>
+      <div class="fin">
+        <p class="big" data-en="The moment in the ring passes. The presence remains." data-ja="リングの瞬間は過ぎ去っても、その存在感は残ります。" data-zh="擂台上的瞬间会过去，存在感却永远留存。">링 위의 순간은 지나가지만, 그 존재감은 남습니다.</p>
+        <div class="btns"><a class="btn" data-buy="84" data-hash="#buy" href="https://5jida.com/product/detail.html?product_no=84#buy" data-en="Buy now ↗" data-ja="購入する ↗" data-zh="立即购买 ↗">프리미엄 구매하기 ↗</a><a class="btn o" href="#lineup" data-en="Choose a fighter" data-ja="選手を選ぶ" data-zh="挑选选手">파이터 7종 고르기</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">5JIDA × AURA</div>
+  <dl>
+    <div><dt>상호</dt><dd>주식회사 오지다</dd></div>
+    <div><dt>사업자등록번호</dt><dd>721-86-02832</dd></div>
+    <div><dt>고객센터</dt><dd>070-7609-2345 (평일 10:00–18:00, 점심 12:00–13:00)</dd></div>
+  </dl>
+  <p class="legal"><a href="https://5jida.com/member/agreement.html" data-en="Terms of use" data-ja="利用規約" data-zh="使用条款">이용약관</a> · <a href="https://5jida.com/member/privacy.html" data-en="Privacy policy" data-ja="個人情報処理方針" data-zh="隐私政策">개인정보처리방침</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="mjs.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script>window.BUY_DATA={"84": {"name": {"ko": "추성훈 프리미엄 실사 피규어", "en": "Choo Sung-hoon Premium Realistic Statue", "ja": "秋山成勲 プレミアム・リアルフィギュア", "zh": "秋山成勋 高端写实手办"}, "price": 1000000, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/0e263e3aa4fda35564178769a357dd07.jpg", "note": {"ko": "예약 판매 · 주문 제작 상품이라 주문 후에는 취소·환불이 되지 않습니다(파손·불량은 교환). 12월 초부터 순차 배송, 2027년 2월 초까지 전체 배송 목표. 사진은 샘플이며, 최종 제품은 경기 당일의 헤어스타일로 제작됩니다.", "en": "Pre-order · Made to order, so orders cannot be cancelled or refunded (damage or defects are exchanged). Ships in order from early December, all targeted by early February 2027. Photos show the sample; the final piece has his fight-night hairstyle.", "ja": "予約販売・受注生産のため、ご注文後のキャンセル・返金はできません（破損・不良は交換）。12月上旬から順次発送、2027年2月上旬までに全件発送予定。写真はサンプルで、最終製品は試合当日のヘアスタイルで制作されます。", "zh": "预售 · 本品为订制生产，下单后不可取消或退款（破损、瑕疵可换货）。12 月初起依次发货，预计 2027 年 2 月初前全部发出。图片为样品，最终成品为比赛当天的发型。"}}, "85": {"name": {"ko": "블랙컴뱃 파이터 피규어 (7종 중 선택)", "en": "Black Combat Fighter Figure (choose from 7)", "ja": "ブラックコンバット ファイターフィギュア（7種から選択）", "zh": "Black Combat 格斗家手办（7 款任选）"}, "price": 99000, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/3a8561eae4459ac15b49b70bf3188231.jpg", "opts": [{"key": "choo", "code": "P00000DH000E", "n": {"ko": "추성훈", "en": "Choo Sung-hoon", "ja": "秋山成勲", "zh": "秋山成勋"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/e93cc0eb411ba07ebad7d23ff37071ab.jpg"}, {"key": "god", "code": "P00000DH000F", "n": {"ko": "갓파더", "en": "Godfather", "ja": "ゴッドファーザー", "zh": "教父"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/487db77c6b39383925ff2a4b0677f09f.jpg"}, {"key": "bang", "code": "P00000DH000G", "n": {"ko": "방성혁", "en": "Bang Sung-hyuk", "ja": "パン・ソンヒョク", "zh": "方晟赫"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/78203f3d5d35093136d434d68d5c1e31.jpg"}, {"key": "woo", "code": "P00000DH000H", "n": {"ko": "우성훈", "en": "Woo Sung-hoon", "ja": "ウ・ソンフン", "zh": "禹成勋"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/ca003fd184befd2eda723160368b5061.jpg"}, {"key": "jung", "code": "P00000DH000I", "n": {"ko": "정한국", "en": "Jung Han-guk", "ja": "チョン・ハングク", "zh": "郑韩国"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/db5ce0861f0d4dbf40e592e238524e4f.jpg"}, {"key": "oh", "code": "P00000DH000J", "n": {"ko": "오일학", "en": "Oh Il-hak", "ja": "オ・イルハク", "zh": "吴日鹤"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/886765730bc5f20d1283bb5dd1468623.jpg"}, {"key": "kim", "code": "P00000DH000K", "n": {"ko": "김재웅", "en": "Kim Jae-woong", "ja": "キム・ジェウン", "zh": "金在雄"}, "img": "https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/42f3158e17cc0af999a67f595e8b62de.jpg"}], "note": {"ko": "선수 1명 = 피규어 1개(개별 박스) · 주문 제작 상품이라 주문 후에는 취소·환불이 되지 않습니다(파손·불량은 교환). 11월 23일부터 생산 후 순차 배송, 12월 내 전체 배송 완료 예정.", "en": "One figure per fighter (individual box) · Made to order, so orders cannot be cancelled or refunded (damage or defects are exchanged). Shipping in order since Nov 23, all within December.", "ja": "1選手につき1体（個別箱）・受注生産のため、ご注文後のキャンセル・返金はできません（破損・不良は交換）。11月23日から生産後順次発送、12月中に全件発送予定。", "zh": "每位选手 1 款（独立包装）· 本品为订制生产，下单后不可取消或退款（破损、瑕疵可换货）。11 月 23 日起生产后依次发货，预计 12 月内全部发完。"}}};</script>
+<script src="site.js?v=20"></script>
+<script src="buy.js?v=9"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// 가로 사진 줄 넘기기
+document.querySelectorAll('.arrows button[data-row]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.row);r.scrollBy({left:+b.dataset.d*(r.firstElementChild.offsetWidth+12),behavior:'smooth'})});
+
+// 파이터 7종 (5jida.com 기준)
+const FX=[
+  {id:'choo',z:'秋山成勋',n:'추성훈',r:'Choo Sung-hoon',j:'秋山成勲',k:'도복 에디션',ke:'DOBOK EDITION'},
+  {id:'god',z:'教父',n:'갓파더',r:'Godfather',j:'ゴッドファーザー',k:'검정 대표',ke:'BLACK CEO'},
+  {id:'bang',n:'방성혁',r:'Bang Sung-hyuk',j:'パン・ソンヒョク',k:'시라소니',ke:'SIRASONI'},
+  {id:'woo',n:'우성훈',r:'Woo Sung-hoon',j:'ウ・ソンフン',k:'우마왕',ke:'UMAWANG'},
+  {id:'jung',n:'정한국',r:'Jung Han-guk',j:'チョン・ハングク',k:'캡틴코리아',ke:'CAPTAIN KOREA'},
+  {id:'oh',n:'오일학',r:'Oh Il-hak',j:'オ・イルハク',k:'킹콩',ke:'KING KONG'},
+  {id:'kim',n:'김재웅',r:'Kim Jae-woong',j:'キム・ジェウン',k:'투신',ke:'TUSIN'}];
+let cur=0;const board=document.getElementById('board'),panel=document.getElementById('panel');
+const BUY={ko:'이 선수로 바로 구매',en:'Buy this fighter',ja:'この選手を購入',zh:'购买这位选手'};
+const IMG85='https://ecimg.cafe24img.com/pg2913b21160343073/ojida/web/upload/category/';
+const PH=['e93cc0eb411ba07ebad7d23ff37071ab','487db77c6b39383925ff2a4b0677f09f','78203f3d5d35093136d434d68d5c1e31','ca003fd184befd2eda723160368b5061','db5ce0861f0d4dbf40e592e238524e4f','886765730bc5f20d1283bb5dd1468623','42f3158e17cc0af999a67f595e8b62de'];
+const PH2=['b52dac312aa6b15439bf1136e32ea9c6','3fe507a8380149b833c39d445e2a736b','50e20e6417afaed1ae1734ead3f1b872','3ddea95c57c4c9daf619a43a43564cfe','b7501e350c83eef872c4ae78b3eced23','91b86e024e160d914b64a09462896b2a','2c92403876d7096acd25765375313bf7'];
+const nm=(x,l)=>l==='ko'?x.n:l==='ja'?x.j:l==='zh'?(x.z||x.r):x.r;
+const SDMAP={choo:'chu',god:'black',bang:'sirasoni',woo:'umawang',jung:'captain',oh:'kingkong',kim:'tusin'};
+const SDT={photo:{ko:'사진 보기',en:'Photo',ja:'写真',zh:'照片'},d3:{ko:'3D 보기',en:'3D',ja:'3D',zh:'3D'},all:{ko:'7종 라인업 3D로 보기 ↗',en:'See all 7 in 3D ↗',ja:'7体を3Dで見る ↗',zh:'3D 查看全部 7 款 ↗'},
+ note:{ko:'모바일에서는 데이터 용량을 고려해 최적화된 3D 모델을 보여 드립니다. 작가가 조각한 원본 디테일(표정·머리카락·챔피언 벨트)을 그대로 감상하시려면 PC에서 확인해 주세요.',en:'On mobile, an optimized 3D model is shown to save data. To see the sculptor’s original detail (expressions, hair, champion belts) exactly as crafted, please view it on a PC.',ja:'モバイルでは通信量に配慮し、最適化した3Dモデルを表示しています。原型師が造形したディテール（表情・髪・チャンピオンベルト）をそのままご覧いただくには、PCでご確認ください。',zh:'为节省流量，手机端显示的是优化后的3D模型。如需完整欣赏雕塑师打造的原始细节（表情·发丝·冠军腰带），请使用电脑浏览。'}};
+const render=()=>{
+  const l=SITE.lang,f=FX[cur],T=o=>o[l]||o.ko;
+  board.innerHTML=FX.map((x,i)=>`<button class="fx" data-i="${i+1}" aria-pressed="${i===cur}"><img src="${IMG85+PH[i]}.jpg" alt="" loading="lazy" onerror="this.remove()"><b>${esc(nm(x,l))}</b><small>${esc(l==='ko'?x.k:x.ke)}</small></button>`).join('');
+  if(!panel.querySelector('.sd3')){
+    panel.innerHTML=`<div class="pinfo"></div><div class="sd3"><iframe title="SD 3D" loading="lazy" src="sd-viewer.html?embed=1#${SDMAP[f.id]}"></iframe><div class="cov" aria-hidden="true"></div><img class="sdph" alt=""><button type="button" class="sdtog"></button></div><p class="sdnote"></p><div class="pbtn"></div>`;
+    const box=panel.querySelector('.sd3');panel.querySelector('.sdtog').onclick=()=>{box.classList.toggle('photo');render()};
+  }
+  const box=panel.querySelector('.sd3'),ifr=box.querySelector('iframe'),ph=box.querySelector('.sdph');
+  panel.querySelector('.pinfo').innerHTML=`<div class="tag">BLACK COMBAT 17 · SD FIGURE</div><div class="nick">${esc(f.ke)}</div><h3>${esc(nm(f,l))}</h3><div class="rom">${esc(l==='ko'?f.r+' · '+f.k:f.n)}</div>`;
+  ph.src=IMG85+PH[cur]+'.jpg';ph.alt=nm(f,l);
+  const want='sd-viewer.html?embed=1#'+SDMAP[f.id];if(ifr.dataset.src){ifr.dataset.src=want;if(ifr.getAttribute('src')!=='about:blank')ifr.setAttribute('src',want)}else if(!ifr.src.endsWith(want)){try{ifr.contentWindow.location.hash=SDMAP[f.id]}catch(e){ifr.src=want}}
+  box.querySelector('.sdtog').textContent=box.classList.contains('photo')?T(SDT.d3):T(SDT.photo);
+  panel.querySelector('.sdnote').textContent=T(SDT.note);
+  panel.querySelector('.pbtn').innerHTML=`<p class="price" style="font-size:24px;font-weight:800;color:var(--ink)">₩99,000</p><div class="btns"><a class="btn" data-buy="85" data-hash="#pick-${f.id}" href="https://5jida.com/product/detail.html?product_no=85#pick-${f.id}">${esc(BUY[l])}</a><a class="btn o" href="sd-viewer.html">${esc(T(SDT.all))}</a></div>`;
+  board.querySelectorAll('.fx').forEach((b,i)=>b.addEventListener('click',()=>{cur=i;render();if(innerWidth<820)panel.scrollIntoView({behavior:'smooth',block:'nearest'})}));
+};
+SITE.onLang(render);
+
+const cv=document.getElementById('stage');
+if(!window.THREE){SITE.done()}else{
+const {ss,keys,reduce}=SITE;
+const {S,C,R}=SITE.stage(cv,{bg:0x07070a,fog:[8,22],env:{bg:0x07070a,boxes:[[0xffffff,0,7,0,5,.2,5],[0xe0392c,-7,1.5,-1,.2,4,7],[0xffffff,7,2,-2,.2,3,6],[0x333333,0,1,8,12,2,.2]]}});
+SITE.spot(S,{keyI:3.6,angle:.28,hemi:.18,rims:[[0xe0392c,2.6,-2.8,2.4,-2.6],[0xdfe6ff,1.4,3,3.4,-2.2]]});
+const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshStandardMaterial({color:0x0a0a0d,roughness:.95,envMapIntensity:.12}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const red=new THREE.Mesh(new THREE.RingGeometry(1.95,1.98,8),new THREE.MeshBasicMaterial({color:0xe0392c,transparent:true,opacity:.45}));
+red.rotation.x=-Math.PI/2;red.rotation.z=Math.PI/8;red.position.y=.01;S.add(red);
+
+const disp=new THREE.Group();S.add(disp);
+// 실제 피규어 3D (고해상도 · Draco 압축 · 받침대/몸/머리 3개 파일)
+const CHU_BASE=window.CHU_BASE||'https://cdn.jsdelivr.net/gh/5jida/5jida-assets@models/chu/hq/';
+if(THREE.GLTFLoader){const L=new THREE.GLTFLoader();
+ if(THREE.DRACOLoader){const dl=new THREE.DRACOLoader();dl.setDecoderPath(window.DRACO_PATH||'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/');L.setDRACOLoader(dl)}
+ const holder=new THREE.Group();holder.position.y=.27;disp.add(holder);
+ const MOBf=matchMedia('(pointer:coarse)').matches||innerWidth<760,NMB=window.CHU_NM_BASE||'https://cdn.jsdelivr.net/gh/5jida/5jida-assets@models/chu/nm/';
+ (MOBf?['set','lite','head']:['set','body','head']).forEach(n=>L.load((window.CHU_FILES&&CHU_FILES[n])||(n==='lite'?(window.CHU_LITE||'https://cdn.jsdelivr.net/gh/5jida/5jida-assets@models/chu/lite_fig.glb?v=1'):CHU_BASE+n+'.glb?v=2'),g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(MOBf&&n!=='set');if(n==='lite'&&o.name==='figure_head'){window._lh=o;if(window._hh)o.visible=false}if(n!=='set')SITE.detail(o,n);o.receiveShadow=true;if(o.geometry.attributes.color)o.material.vertexColors=true;o.material.envMapIntensity=.6;if(!o.material.map&&!o.geometry.attributes.color&&o.material.color&&o.material.color.r>.5&&!/card/.test(o.name)){o.material.color.setRGB(.13,.122,.114);o.material.roughness=.72;o.material.envMapIntensity=.35}}});holder.add(g.scene);if(n==='head'){window._hh=1;if(window._lh)window._lh.visible=false}}))}
+
+
+// 먼지
+const DN=600,dp=new Float32Array(DN*3);
+for(let i=0;i<DN;i++){dp[i*3]=(Math.random()-.5)*12;dp[i*3+1]=Math.random()*6;dp[i*3+2]=(Math.random()-.5)*12}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({size:.025,map:SITE.dot(),color:0xc8c4bb,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust);
+
+// 카메라 키: p, Tx, Ty, Tz, r, a, h, 화면 옆밀기
+const n=15,at=i=>i/(n-1);
+// 0 첫 화면 · 1 이야기 · 2 머리 · 3 몸 · 4 링 · 5 피드백 · 6 사인 · 7 스펙 · 8~ 3D 물러남
+const K=[[at(0),0,1.9,0,8.4,0,.6,-1.2],[at(1),0,2,0,6.4,-.5,.4,-1],[at(2),0,3.1,0,2.9,.28,.1,-.55],[at(3),-.42,2.3,.15,3.1,-.55,.15,-.55],[at(4),.3,.4,.6,2.6,.25,.8,-.35],[at(5),0,2.6,0,3.6,1.1,.3,-.6],[at(6),.35,.4,.65,2.2,.1,1.6,-.4],[at(7),0,1.8,0,7.4,.9,1,-1.3],[at(8),0,1.6,0,9.5,1.7,3,0],[at(14),0,1.6,0,10,2.6,3,0]];
+const dr=SITE.drag(cv);let spin=0;
+SITE.loop(({t,dt,p,mx,my,wide})=>{
+  dr.v+=(dr.t-dr.v)*.08;
+  const lock=ss(at(.6),at(1.6),p)*(1-ss(at(6.4),at(7.4),p));
+  if(!reduce)spin+=dt*.25*(1-lock);
+  const home=Math.round(spin/(Math.PI*2))*Math.PI*2;
+  disp.rotation.y=dr.v+spin+(home-spin)*lock;
+  dust.rotation.y=t*.012;
+  cv.style.opacity=String(1-ss(at(6.3),at(7),p)*.9);
+  let [Tx,Ty,Tz,r,a,h,side]=keys(K,p);
+  if(!wide){side=0;r*=1.4;h+=.3}
+  a+=mx*.08;h-=my*.15;
+  // 진열대가 돌면 디테일 지점도 함께 돌림
+  const ry=disp.rotation.y,cx=Math.cos(ry),sx=Math.sin(ry);
+  const wx=Tx*cx+Tz*sx,wz=-Tx*sx+Tz*cx;
+  const T=new THREE.Vector3(wx+Math.cos(a)*side,Ty,wz-Math.sin(a)*side);
+  C.position.set(T.x+Math.sin(a)*r,Ty+h,T.z+Math.cos(a)*r);C.lookAt(T);
+  R.render(S,C);
+});
+}
+}
+</script>
+<script>(function(){const w=document.querySelector('.v3d');if(!w||!window.IntersectionObserver)return;const f=w.querySelector('iframe');
+new IntersectionObserver(es=>es.forEach(e=>{window.__pause3d=e.intersectionRatio>.55;try{f.contentWindow._vis=e.isIntersecting}catch(_){}}),{threshold:[0,.55,1]}).observe(w);
+f.addEventListener('load',()=>{try{const r=w.getBoundingClientRect();f.contentWindow._vis=r.bottom>0&&r.top<innerHeight}catch(_){}})})()</script>
+<script>/* 모바일: 3D 창은 한 번에 하나만 — 화면에서 멀어지면 내려서 메모리 확보 */
+(function(){if(!(matchMedia('(pointer:coarse)').matches||innerWidth<760))return;
+var Q='.v3d iframe,.sd3 iframe',t=0;
+function prep(f){if(!f.dataset.src){f.dataset.src=f.getAttribute('src')||'';f.removeAttribute('loading')}}
+function run(){t=0;var h=innerHeight,list=[].slice.call(document.querySelectorAll(Q)),best=null,bv=0;
+list.forEach(function(f){prep(f);var r=f.getBoundingClientRect();var v=Math.min(r.bottom,h*1.6)-Math.max(r.top,-h*0.6);if(r.height&&v>bv){bv=v;best=f}});
+list.forEach(function(f){var want=(f===best&&bv>0)?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want){f.setAttribute('src',want)}})}
+function q(){if(!t)t=setTimeout(run,250)}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+new MutationObserver(function(ms){var n=0;ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1&&(x.matches&&x.matches('iframe')||x.querySelector&&x.querySelector('iframe'))){n=1}})});if(n){[].forEach.call(document.querySelectorAll(Q),function(f){if(!f.dataset.src){prep(f);f.setAttribute('src','about:blank')}});q()}}).observe(document.body,{childList:true,subtree:true});
+[].forEach.call(document.querySelectorAll(Q),function(f){prep(f);f.setAttribute('src','about:blank')});q()})();</script></body>
+</html>
