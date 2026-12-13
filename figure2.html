@@ -376,15 +376,14 @@ SITE.loop(({t,dt,p,mx,my,wide})=>{
 <script>(function(){const w=document.querySelector('.v3d');if(!w||!window.IntersectionObserver)return;const f=w.querySelector('iframe');
 new IntersectionObserver(es=>es.forEach(e=>{window.__pause3d=e.intersectionRatio>.55;try{f.contentWindow._vis=e.isIntersecting}catch(_){}}),{threshold:[0,.55,1]}).observe(w);
 f.addEventListener('load',()=>{try{const r=w.getBoundingClientRect();f.contentWindow._vis=r.bottom>0&&r.top<innerHeight}catch(_){}})})()</script>
-<script>/* 모바일: 3D 창은 한 번에 하나만 — 화면에서 멀어지면 내려서 메모리 확보 */
+<script>/* 모바일: 페이지 안 3D 창은 열지 않음(메모리 부족으로 꺼지는 문제 방지) — 사진 + 터치하면 전체 화면 3D */
 (function(){if(!(matchMedia('(pointer:coarse)').matches||innerWidth<760))return;
-var Q='.v3d iframe,.sd3 iframe',t=0;
-function prep(f){if(!f.dataset.src){f.dataset.src=f.getAttribute('src')||'';f.removeAttribute('loading')}}
-function run(){t=0;var h=innerHeight,list=[].slice.call(document.querySelectorAll(Q)),best=null,bv=0;
-list.forEach(function(f){prep(f);var r=f.getBoundingClientRect();var v=Math.min(r.bottom,h*1.6)-Math.max(r.top,-h*0.6);if(r.height&&v>bv){bv=v;best=f}});
-list.forEach(function(f){var want=(f===best&&bv>0)?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want){f.setAttribute('src',want)}})}
-function q(){if(!t)t=setTimeout(run,250)}
-addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
-new MutationObserver(function(ms){var n=0;ms.forEach(function(m){[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1&&(x.matches&&x.matches('iframe')||x.querySelector&&x.querySelector('iframe'))){n=1}})});if(n){[].forEach.call(document.querySelectorAll(Q),function(f){if(!f.dataset.src){prep(f);f.setAttribute('src','about:blank')}});q()}}).observe(document.body,{childList:true,subtree:true});
-[].forEach.call(document.querySelectorAll(Q),function(f){prep(f);f.setAttribute('src','about:blank')});q()})();</script></body>
+var st=document.createElement('style');st.textContent='.v3d .mpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;cursor:pointer}.v3d .mtap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;background:rgba(10,10,12,.78);color:#eeeae2;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none}.v3d .v3dcov{display:none!important}.sd3 .sdtog{display:none!important}.sd3 .sdph{cursor:pointer}';document.head.appendChild(st);
+var T={ko:'터치해서 3D로 보기',en:'Tap to view in 3D',ja:'タップして3Dで見る',zh:'点击查看3D'};function L(){var l=(document.documentElement.lang||'ko').slice(0,2);return T[l]||T.ko}
+function blank(f){if(!f.dataset.src)f.dataset.src=f.getAttribute('src')||'';f.removeAttribute('loading');if(f.getAttribute('src')!=='about:blank')f.setAttribute('src','about:blank');f.style.visibility='hidden'}
+function fix(){[].forEach.call(document.querySelectorAll('.v3d iframe,.sd3 iframe'),blank);
+ var v=document.querySelector('.v3d');if(v&&!v.querySelector('.mpost')){var im=new Image();im.className='mpost';im.alt='';im.src='https://cdn.jsdelivr.net/gh/5jida/5jida-cdn@main/d/p_face.webp';im.onclick=function(){location.href='chu-viewer.html?view=face'};var t=document.createElement('div');t.className='mtap';t.textContent=L();v.appendChild(im);v.appendChild(t)}
+ var sb=document.querySelector('.sd3');if(sb){if(!sb.classList.contains('photo'))sb.classList.add('photo');var ph=sb.querySelector('.sdph');if(ph&&!ph._t){ph._t=1;ph.onclick=function(){var f=sb.querySelector('iframe'),h=(f&&f.dataset.src||'').split('#')[1]||'';location.href='sd-viewer.html'+(h?'#'+h:'')}}}}
+fix();new MutationObserver(function(){fix()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang],.lang button')){setTimeout(function(){var t=document.querySelector('.v3d .mtap');if(t)t.textContent=L()},50)}},true)})();</script></body>
 </html>
