@@ -302,7 +302,7 @@ const PH2=['b52dac312aa6b15439bf1136e32ea9c6','3fe507a8380149b833c39d445e2a736b'
 const nm=(x,l)=>l==='ko'?x.n:l==='ja'?x.j:l==='zh'?(x.z||x.r):x.r;
 const SDMAP={choo:'chu',god:'black',bang:'sirasoni',woo:'umawang',jung:'captain',oh:'kingkong',kim:'tusin'};
 const SDT={photo:{ko:'사진 보기',en:'Photo',ja:'写真',zh:'照片'},d3:{ko:'3D 보기',en:'3D',ja:'3D',zh:'3D'},all:{ko:'7종 라인업 3D로 보기 ↗',en:'See all 7 in 3D ↗',ja:'7体を3Dで見る ↗',zh:'3D 查看全部 7 款 ↗'},
- note:{ko:'모바일에서는 데이터 용량을 고려해 최적화된 3D 모델을 보여 드립니다. 작가가 조각한 원본 디테일(표정·머리카락·챔피언 벨트)을 그대로 감상하시려면 PC에서 확인해 주세요.',en:'On mobile, an optimized 3D model is shown to save data. To see the sculptor’s original detail (expressions, hair, champion belts) exactly as crafted, please view it on a PC.',ja:'モバイルでは通信量に配慮し、最適化した3Dモデルを表示しています。原型師が造形したディテール（表情・髪・チャンピオンベルト）をそのままご覧いただくには、PCでご確認ください。',zh:'为节省流量，手机端显示的是优化后的3D模型。如需完整欣赏雕塑师打造的原始细节（表情·发丝·冠军腰带），请使用电脑浏览。'}};
+ note:{ko:'사진을 터치하면 이 선수의 3D를 전체 화면으로 볼 수 있어요. 작가가 조각한 원본 디테일(표정·머리카락·챔피언 벨트)을 그대로 감상하시려면 PC에서 확인해 주세요.',en:'Tap the photo to view this fighter in full-screen 3D. To see the sculptor’s original detail (expressions, hair, champion belts) exactly as crafted, please view it on a PC.',ja:'写真をタップすると、この選手を全画面の3Dでご覧いただけます。原型師が造形したディテール（表情・髪・チャンピオンベルト）をそのままご覧いただくには、PCでご確認ください。',zh:'点击照片即可全屏查看该选手的3D模型。如需完整欣赏雕塑师打造的原始细节（表情·发丝·冠军腰带），请使用电脑浏览。'}};
 const render=()=>{
   const l=SITE.lang,f=FX[cur],T=o=>o[l]||o.ko;
   board.innerHTML=FX.map((x,i)=>`<button class="fx" data-i="${i+1}" aria-pressed="${i===cur}"><img src="${IMG85+PH[i]}.jpg" alt="" loading="lazy" onerror="this.remove()"><b>${esc(nm(x,l))}</b><small>${esc(l==='ko'?x.k:x.ke)}</small></button>`).join('');
